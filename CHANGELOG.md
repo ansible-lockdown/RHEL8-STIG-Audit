@@ -31,6 +31,13 @@
   the test then required, and single spaces in the patterns missed the aligned columns PAM files
   use. The `exec` is now the check text's `grep pam_faillock.so`, and the patterns accept any
   whitespace between fields. These apply only to RHEL 8.0 and 8.1
+- **RHEL-08-020015, RHEL-08-030320 and the running-value test of RHEL-08-040210 never ran.** Each
+  file had a YAML structure fault that the audit binary skipped without a message: 020015 had no
+  `file:` resource key, 030320 spelled it `commmand`, and 040210 left the sysctl name outside
+  `kernel-param:`. Each test is now read and run. 030320 also grepped for `ssk-keysign`, now the check
+  text's `ssh-keysign`. 020015 matched `unlock_time = ^[1-9]`, which no line can contain; it now
+  requires an active `unlock_time = 0` and fails any non-zero value, and accepts any spacing around
+  `=`. A full run adds 7 tests
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 
