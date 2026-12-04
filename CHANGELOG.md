@@ -36,6 +36,13 @@ directories.
   name with `hostname`, which minimal images such as UBI do not ship, so the run printed
   `hostname: command not found` and `host_hostname` in the Benchmark MetaData block was `null`. It
   now reads `uname -n`, which coreutils provides on every host and returns the same name
+- **`run_audit.sh` now runs [syver](https://github.com/krameff/syver) v0.16.0 or later, replacing
+  goss.** Syver is the signed continuation of the krameff goss fork and reads this content
+  unchanged. `AUDIT_BIN` defaults to `/usr/local/bin/syver` and `AUDIT_BIN_MIN_VER` moves from
+  `0.4.8` to `0.16.0`, so a goss binary now fails the version pre-check. The paired remediation role
+  installs syver v0.16.0 and must carry that change before this one is used. A full run gives the
+  same result for every test under syver 0.16.0 as under goss v0.5.0. The README requirements and
+  links describe syver
 - **RHEL-08-010120, RHEL-08-020180 and RHEL-08-020210 matched account names as substrings.** Each
   looked up an interactive user with `grep $user /etc/shadow`, which also matches longer names, so a
   compliant user `ad` failed on the system account `adm`. Each now compares the name exactly with
