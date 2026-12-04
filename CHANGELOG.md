@@ -11,6 +11,26 @@
 - **deliberately not changed: the pinned `v0.3.16` download URLs** in the same document. Those name
   a specific release of the pre-fork project, and the fork is not assumed to publish matching
   artifacts under that tag, so rewriting them would turn stale links into broken ones
+- **`run_audit.sh` reported no hostname on a host without the `hostname` command.** It read the
+  name with `hostname`, which minimal images such as UBI do not ship, so the run printed
+  `hostname: command not found` and `host_hostname` in the Benchmark MetaData block was `null`. It
+  now reads `uname -n`, which coreutils provides on every host and returns the same name
+- **RHEL-08-010120, RHEL-08-020180 and RHEL-08-020210 matched account names as substrings.** Each
+  looked up an interactive user with `grep $user /etc/shadow`, which also matches longer names, so a
+  compliant user `ad` failed on the system account `adm`. Each now compares the name exactly with
+  `awk`. RHEL-08-010120 also skips `!` and `*` hashes, which the check text does not evaluate, and
+  RHEL-08-010120 and RHEL-08-020210 now pass a host with no interactive accounts instead of failing
+  it. RHEL-08-020210 fails an account with no maximum set, as the check text's `$5 <= 0` does
+- **RHEL-08-020090 failed the check text's own example.** Its patterns used unescaped `[` `]`, which
+  matched any line starting with one of the letters inside, required site values such as
+  `id_provider = ldap`, and its `matchrule` pattern had no closing `/`, so it was compared as literal
+  text and never matched. It now requires a `[certmap/<domain>/<rule>]` section with `matchrule`,
+  `maprule` and `domains` lines, as the check text's finding condition does
+- **RHEL-08-020018, RHEL-08-020020 and RHEL-08-020022 could not pass.** Their `authfail` pattern
+  had no closing `/`, the `exec` (`grep -i dir`) dropped the `account required pam_faillock.so` line
+  the test then required, and single spaces in the patterns missed the aligned columns PAM files
+  use. The `exec` is now the check text's `grep pam_faillock.so`, and the patterns accept any
+  whitespace between fields. These apply only to RHEL 8.0 and 8.1
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 

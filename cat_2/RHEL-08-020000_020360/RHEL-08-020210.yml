@@ -4,11 +4,10 @@
 command:
   max_60day_max:
     title: RHEL-08-020210 | RHEL 8 user account passwords must be configured so that existing passwords are restricted to a 60-day maximum lifetime.
-    exec: "for user in `awk -F: '($3>=1000)&&($7 !~ /nologin/){print $1}' /etc/passwd`; do grep $user /etc/shadow | awk -F : '{print $5}'; done "
+    exec: "for user in `awk -F: '($3>=1000)&&($7 !~ /nologin/){print $1}' /etc/passwd`; do awk -F: -v n=$user '$1 == n && ($5 > 60 || $5 <= 0) {print $1 \" \" $5}' /etc/shadow; done"
     exit-status: 0
     stdout:
-    - '/^.*([1-9]|[1-5][0-9]|60)/'
-    - '!/^.*(^0|6[1-9]|[7-9][0-9]|[1-9]{2,9})/'
+    - '!/^.*/'
     meta:
       Cat: 2
       CCI: CCI-000199

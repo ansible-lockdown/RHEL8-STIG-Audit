@@ -5,12 +5,12 @@
 command:
   password_auth_deny_root:
     title: RHEL-08-020022 | RHEL 8 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. | OS_ver < 8.2 passwd-auth
-    exec: grep -i dir /etc/pam.d/password-auth
+    exec: grep pam_faillock.so /etc/pam.d/password-auth
     exit-status: 0
     stdout:
-    - '/^auth required pam_faillock.so preauth dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\seven_deny_root.*/'
-    - '/^auth required pam_faillock.so authfail dir={{ .Vars.rhel8stig_pam_faillock_dir }}'
-    - '/^account required pam_faillock.so/'
+    - '/^auth\s+required\s+pam_faillock.so\s+preauth\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\seven_deny_root.*/'
+    - '/^auth\s+required\s+pam_faillock.so\s+authfail\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}/'
+    - '/^account\s+required\s+pam_faillock.so/'
     - '!/^#.*pam_faillock.so/'
     meta:
       Cat: 2
@@ -24,12 +24,12 @@ command:
       Vul_ID: V-230344
   system_auth_deny_root:
     title: RHEL-08-020022 | RHEL 8 must include root when automatically locking an account until the locked account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period. | OS_ver < 8.2 system-auth
-    exec: grep -i dir /etc/pam.d/system-auth
+    exec: grep pam_faillock.so /etc/pam.d/system-auth
     exit-status: 0
     stdout:
-    - '/^auth required pam_faillock.so preauth dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\seven_deny_root.*/'
-    - '/^auth required pam_faillock.so authfail dir={{ .Vars.rhel8stig_pam_faillock_dir }}'
-    - '/^account required pam_faillock.so/'
+    - '/^auth\s+required\s+pam_faillock.so\s+preauth\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\seven_deny_root.*/'
+    - '/^auth\s+required\s+pam_faillock.so\s+authfail\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}/'
+    - '/^account\s+required\s+pam_faillock.so/'
     - '!/^#.*pam_faillock.so/'
     meta:
       Cat: 2
