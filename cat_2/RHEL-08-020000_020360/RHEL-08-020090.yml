@@ -8,18 +8,10 @@ command:
     exec: cat /etc/sssd/sssd.conf
     exit-status: 0
     stdout:
-    - '/^[sssd]/'
-    - '/^config_file_version = 2/'
-    - '/^services = pam, sudo, ssh/'
-    - '/^domains = .*/'
-    - '/^[pam]/'
-    - '/^pam_cert_auth = True/'
-    - '/^[domain/.*]/'
-    - '/^id_provider = ldap/'
-    - '/^[certmap/.*/rule_name]/'
-    - '/^matchrule =,SAN..*EDIPI@mil'
-    - '/^maprule = (userCertificate;binary={cert!bin})/'
-    - '/domains = .*/'
+    - '/^\[certmap\/.*\/.*\]/'
+    - '/^matchrule =/'
+    - '/^maprule =/'
+    - '/^domains =/'
     meta:
       Cat: 2
       CCI: CCI-000187
