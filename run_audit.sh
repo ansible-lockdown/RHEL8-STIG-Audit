@@ -134,7 +134,7 @@ host_epoch="$(date +%s)"
 host_os_locale="$(date +%Z)"
 host_os_name="$(grep "^NAME=" /etc/os-release | cut -d '"' -f2 | sed 's/ //' | cut -d' ' -f1)"
 host_os_version="$(grep "^VERSION_ID=" /etc/os-release | cut -d '"' -f2)"
-host_os_hostname="$(hostname)"
+host_os_hostname="$(uname -n)"
 
 ## Set variable audit_out
 if [ -z "$OUTFILE" ]; then
