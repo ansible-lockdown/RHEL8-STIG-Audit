@@ -2,7 +2,7 @@
 
 {{ if .Vars.RHEL_08_040210 }}
 kernel-param:
-net.ipv6.conf.default.accept_redirects:
+  net.ipv6.conf.default.accept_redirects:
     title: RHEL-08-040210 | RHEL 8 must prevent IPv6 Internet Control Message Protocol (ICMP) redirect messages from being accepted.
     value: '0'
     meta:
