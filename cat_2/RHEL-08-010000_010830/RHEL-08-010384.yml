@@ -11,8 +11,8 @@ command:
       - 1
       - 2
     stdout:
-    - '/^\/etc\/sudoer.*:Defaults.*timestamp_timeout=([0-9]|10)/'
-    - '!/^\/etc\/sudoer.*:Defaults.*timestamp_timeout.*-\d/'
+    - '/^\/etc\/sudoer[^:]*:\s*Defaults.*timestamp_timeout\s*=\s*0\s*(,|$)/'
+    - '!/^\/etc\/sudoer[^:]*:\s*Defaults.*timestamp_timeout\s*=\s*(-|0*[1-9])/'
     meta:
       Cat: 2
       CCI: CCI-002038
