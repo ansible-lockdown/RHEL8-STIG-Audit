@@ -66,6 +66,10 @@ directories.
   text's `ssh-keysign`. 020015 matched `unlock_time = ^[1-9]`, which no line can contain; it now
   requires an active `unlock_time = 0` and fails any non-zero value, and accepts any spacing around
   `=`. A full run adds 7 tests
+- **RHEL-08-010384 accepted a sudo `timestamp_timeout` from 1 to 10.** The check text now
+  requires exactly `0` and calls any other value, including a negative one, a finding. The test
+  now passes only `timestamp_timeout=0` in a `Defaults` line of `/etc/sudoers` or `/etc/sudoers.d`,
+  and fails a positive or negative value, a commented line or a missing one
 
 ## STIG V2R8 - 2026 October - Goss documentation links
 
