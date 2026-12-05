@@ -4,7 +4,7 @@
 command:
   min_pw_lifetime:
     title: RHEL-08-020180 | RHEL 8 passwords must have a 24 hours/1 day minimum password lifetime restriction in /etc/shadow.
-    exec: "for user in `awk -F: '($3>=1000)&&($7 !~ /nologin/){print $1}' /etc/passwd`; do grep $user /etc/shadow | awk -F : '$4 < 1{print $1 \" \" $4}'; done"
+    exec: "for user in `awk -F: '($3>=1000)&&($7 !~ /nologin/){print $1}' /etc/passwd`; do awk -F: -v n=$user '$1 == n && $4 < 1 {print $1 \" \" $4}' /etc/shadow; done"
     exit-status: 0
     stdout:
     - '!/^.*/'

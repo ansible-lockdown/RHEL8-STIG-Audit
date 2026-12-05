@@ -32,6 +32,44 @@ directories.
 - benchmark version string moved to `v2.9.0` in the three places that define or state it:
   `vars/STIG.yml`, `run_audit.sh` (`BENCHMARK_VER`) and `README.md`. The paired remediation role
   resolves this branch through `audit_git_version`, so the two must move together
+- **`run_audit.sh` reported no hostname on a host without the `hostname` command.** It read the
+  name with `hostname`, which minimal images such as UBI do not ship, so the run printed
+  `hostname: command not found` and `host_hostname` in the Benchmark MetaData block was `null`. It
+  now reads `uname -n`, which coreutils provides on every host and returns the same name
+- **`run_audit.sh` now runs [syver](https://github.com/krameff/syver) v0.16.0 or later, replacing
+  goss.** Syver is the signed continuation of the krameff goss fork and reads this content
+  unchanged. `AUDIT_BIN` defaults to `/usr/local/bin/syver` and `AUDIT_BIN_MIN_VER` moves from
+  `0.4.8` to `0.16.0`, so a goss binary now fails the version pre-check. The paired remediation role
+  installs syver v0.16.0 and must carry that change before this one is used. A full run gives the
+  same result for every test under syver 0.16.0 as under goss v0.5.0. The README requirements and
+  links describe syver
+- **RHEL-08-010120, RHEL-08-020180 and RHEL-08-020210 matched account names as substrings.** Each
+  looked up an interactive user with `grep $user /etc/shadow`, which also matches longer names, so a
+  compliant user `ad` failed on the system account `adm`. Each now compares the name exactly with
+  `awk`. RHEL-08-010120 also skips `!` and `*` hashes, which the check text does not evaluate, and
+  RHEL-08-010120 and RHEL-08-020210 now pass a host with no interactive accounts instead of failing
+  it. RHEL-08-020210 fails an account with no maximum set, as the check text's `$5 <= 0` does
+- **RHEL-08-020090 failed the check text's own example.** Its patterns used unescaped `[` `]`, which
+  matched any line starting with one of the letters inside, required site values such as
+  `id_provider = ldap`, and its `matchrule` pattern had no closing `/`, so it was compared as literal
+  text and never matched. It now requires a `[certmap/<domain>/<rule>]` section with `matchrule`,
+  `maprule` and `domains` lines, as the check text's finding condition does
+- **RHEL-08-020018, RHEL-08-020020 and RHEL-08-020022 could not pass.** Their `authfail` pattern
+  had no closing `/`, the `exec` (`grep -i dir`) dropped the `account required pam_faillock.so` line
+  the test then required, and single spaces in the patterns missed the aligned columns PAM files
+  use. The `exec` is now the check text's `grep pam_faillock.so`, and the patterns accept any
+  whitespace between fields. These apply only to RHEL 8.0 and 8.1
+- **RHEL-08-020015, RHEL-08-030320 and the running-value test of RHEL-08-040210 never ran.** Each
+  file had a YAML structure fault that the audit binary skipped without a message: 020015 had no
+  `file:` resource key, 030320 spelled it `commmand`, and 040210 left the sysctl name outside
+  `kernel-param:`. Each test is now read and run. 030320 also grepped for `ssk-keysign`, now the check
+  text's `ssh-keysign`. 020015 matched `unlock_time = ^[1-9]`, which no line can contain; it now
+  requires an active `unlock_time = 0` and fails any non-zero value, and accepts any spacing around
+  `=`. A full run adds 7 tests
+- **RHEL-08-010384 accepted a sudo `timestamp_timeout` from 1 to 10.** The check text now
+  requires exactly `0` and calls any other value, including a negative one, a finding. The test
+  now passes only `timestamp_timeout=0` in a `Defaults` line of `/etc/sudoers` or `/etc/sudoers.d`,
+  and fails a positive or negative value, a commented line or a missing one
 
 ## STIG V2R8 - 2026 October - Goss documentation links
 
