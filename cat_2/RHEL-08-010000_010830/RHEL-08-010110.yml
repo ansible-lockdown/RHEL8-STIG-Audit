@@ -11,7 +11,9 @@ command:
     - '/^ENCRYPT_METHOD SHA512/'
     meta:
       Cat: 2
-      CCI: CCI-000196
+      CCI:
+      - CCI-000196
+      - CCI-004062
       NIST800-53R4: IA-5
       Group_Title: SRG-OS-000073-GPOS-00041
       Rule_ID: SV-230231r1262187_rule

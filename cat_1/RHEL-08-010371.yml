@@ -12,7 +12,9 @@ command:
     - '!/^localpkg_gpgcheck.*(0|[fF]alse|no)/'
     meta:
       Cat: 1
-      CCI: CCI-001749
+      CCI:
+      - CCI-001749
+      - CCI-003992
       NIST800-53R4: CM-5
       Group_Title: SRG-OS-000366-GPOS-00153
       Rule_ID: SV-230265r1262200_rule
@@ -27,7 +29,9 @@ command:
     - '!/^localpkg_gpgcheck.*(0|[fF]alse|no)/'
     meta:
       Cat: 1
-      CCI: CCI-001749
+      CCI:
+      - CCI-001749
+      - CCI-003992
       NIST800-53R4: CM-5
       Group_Title: SRG-OS-000366-GPOS-00153
       Rule_ID: SV-230265r1262200_rule

@@ -14,7 +14,7 @@ command:
     - '!/.*:(\s|)fs.protected_hardlinks( |)=( |)0/'
     meta:
       Cat: 2
-      CCI: CCI-001749
+      CCI: CCI-002165
       NIST800-53R4: AC-3
       Group_Title:
       - SRG-OS-000312-GPOS-00122
@@ -30,7 +30,7 @@ kernel-param:
     value: '1'
     meta:
       Cat: 2
-      CCI: CCI-001749
+      CCI: CCI-002165
       NIST800-53R4: AC-3
       Group_Title:
       - SRG-OS-000312-GPOS-00122

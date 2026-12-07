@@ -8,7 +8,7 @@ file:
     exists: true
     meta:
       Cat: 2
-      CCI: CCI-000048
+      CCI: CCI-000185
       NIST800-53R4: IA-5
       Group_Title: SRG-OS-000066-GPOS-00034
       Rule_ID: SV-230229r1262186_rule
@@ -26,7 +26,7 @@ command:
     - 'fOs/QbP1b0s6Xq5vk3aY0vGZnUXEjnI='
     meta:
       Cat: 2
-      CCI: CCI-000048
+      CCI: CCI-000185
       NIST800-53R4: IA-5
       Group_Title: SRG-OS-000066-GPOS-00034
       Rule_ID: SV-230229r1262186_rule

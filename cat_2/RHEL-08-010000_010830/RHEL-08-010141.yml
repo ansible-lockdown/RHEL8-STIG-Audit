@@ -24,6 +24,23 @@ file:
     - '/^\s+set superusers="{{ .Vars.rhel8stig_boot_superuser }}"/'
     - '/^\s+export superusers/'
     - '/^\s+password_pbkdf2 {{ .Vars.rhel8stig_boot_superuser }} \\\${GRUB2_PASSWORD}/'
+    - '!/set superusers="(?i)(root|admin|administrator|superuser|unlock)"/'
+    meta:
+      Cat: 2
+      CCI: CCI-000213
+      NIST800-53R4: AC-3
+      Group_Title: SRG-OS-000080-GPOS-00048
+      Rule_ID: SV-244521r1262177_rule
+      STIG_ID: RHEL-08-010141
+      Vul_ID: V-244521
+command:
+  grub_cfg_superusers_efi:
+    title: RHEL-08-010141 | RHEL 8 operating systems booted with United Extensible Firmware Interface (UEFI) must require a unique superusers name upon booting into single-user mode and maintenance. | grub.cfg superusers
+    exec: grep -iw superusers {{ .Vars.rhel8stig_bootloader_path }}/grub.cfg
+    exit-status: 0
+    stdout:
+    - '/^\s*set superusers="[^"]+"/'
+    - '!/set superusers="(?i)(root|admin|administrator|superuser|unlock)"/'
     meta:
       Cat: 2
       CCI: CCI-000213
