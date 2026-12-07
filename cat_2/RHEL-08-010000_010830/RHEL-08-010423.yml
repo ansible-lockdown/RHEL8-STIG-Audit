@@ -4,13 +4,13 @@
 command:
   grub_slub_chk:
     title: RHEL-08-010423 | RHEL 8 must clear memory when it is freed to prevent use-after-free attacks. | live check
-    exec: grub2-editenv list | grep slub_debug
+    exec: grub2-editenv list | grep kernelopts
     exit-status: 0
     stdout:
-    - '/^kernelopts=.*\sinit_on_free=1\s.*$/'
-    - '!/^kernelopts=.*\sinit_on_free=1\s.*$/'
+    - '/^kernelopts=(.*\s)?init_on_free=1(\s|$)/'
     meta:
       Cat: 2
+      CCI: CCI-001084
       NIST800-53R4: SC-3
       Group_Title:
       - SRG-OS-000134-GPOS-00068
@@ -20,10 +20,10 @@ command:
       Vul_ID: V-230279
   default_grub_slub:
     title: RHEL-08-010423 | RHEL 8 must clear memory when it is freed to prevent use-after-free attacks. | conf check
-    exec: grep -i slub /etc/default/grub
+    exec: grep -i grub_cmdline_linux /etc/default/grub
     exit-status: 0
     stdout:
-    - '/^GRUB_CMDLINE_LINUX*=.*\sinit_on_free=1\s.*$/'
+    - '/^GRUB_CMDLINE_LINUX="(.*\s)?init_on_free=1(\s|")/'
     meta:
       Cat: 2
       CCI: CCI-001084

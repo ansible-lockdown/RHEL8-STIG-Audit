@@ -12,7 +12,9 @@ command:
     - '!/^gpgcheck.*0/'
     meta:
       Cat: 1
-      CCI: CCI-001749
+      CCI:
+      - CCI-001749
+      - CCI-003992
       NIST800-53R4: CM-5
       Group_Title: SRG-OS-000366-GPOS-00153
       Rule_ID: SV-230264r1262199_rule
@@ -27,7 +29,9 @@ command:
     - '!/.*[1-9][0-9]*$/'
     meta:
       Cat: 1
-      CCI: CCI-001749
+      CCI:
+      - CCI-001749
+      - CCI-003992
       NIST800-53R4: CM-5
       Group_Title: SRG-OS-000366-GPOS-00153
       Rule_ID: SV-230264r1262199_rule
@@ -42,7 +46,9 @@ command:
     - '!/^gpgcheck.*0/'
     meta:
       Cat: 1
-      CCI: CCI-001749
+      CCI:
+      - CCI-001749
+      - CCI-003992
       NIST800-53R4: CM-5
       Group_Title: SRG-OS-000366-GPOS-00153
       Rule_ID: SV-230264r1262199_rule

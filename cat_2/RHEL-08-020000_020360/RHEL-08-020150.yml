@@ -11,7 +11,9 @@ command:
     - '!/.*:(\s|)maxrepeat = [4-9]$/'
     meta:
       Cat: 2
-      CCI: CCI-000195
+      CCI:
+      - CCI-000195
+      - CCI-004066
       NIST800-53R4: IA-5
       Group_Title: SRG-OS-000072-GPOS-00040
       Rule_ID: SV-230361r1017173_rule

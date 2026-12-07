@@ -11,7 +11,9 @@ file:
     - '!/^INACTIVE=(3[6-9]|[4-9][0-9]|[1-9][0-9]{2,9})/'
     meta:
       Cat: 2
-      CCI: CCI-000795
+      CCI:
+      - CCI-000795
+      - CCI-003627
       NIST800-53R4: IA-2
       Group_Title: SRG-OS-000118-GPOS-00060
       Rule_ID: SV-230373r1262210_rule

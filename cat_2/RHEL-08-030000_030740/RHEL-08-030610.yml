@@ -2,12 +2,12 @@
 
 {{ if .Vars.RHEL_08_030610 }}
 command:
-  auditd_conf_perms:
-    title: RHEL-08-030610 | RHEL 8 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited.
-    exec: stat -c "%a"  /etc/audit/rules.d/*
+  auditd_rule_d_perms:
+    title: RHEL-08-030610 | RHEL 8 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. | rules.d files
+    exec: find /etc/audit/rules.d/ -type f -name '*.rules' -perm /0177 -exec stat -c '%a %n' {} +
     exit-status: 0
     stdout:
-      - le: 600
+    - '!/^.*/'
     meta:
       Cat: 2
       CCI: CCI-000171
@@ -16,12 +16,12 @@ command:
       Rule_ID: SV-230471r1262175_rule
       STIG_ID: RHEL-08-030610
       Vul_ID: V-230471
-  auditd_rule_d_perms:
-    title: RHEL-08-030610 | RHEL 8 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited.
-    exec: for file in `find /etc/audit/rules.d/ -type f`; do stat -c '%a %n' $file; done
+  auditd_conf_perms:
+    title: RHEL-08-030610 | RHEL 8 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. | audit.rules and auditd.conf
+    exec: find /etc/audit/audit.rules /etc/audit/auditd.conf -maxdepth 0 -perm /0177 -exec stat -c '%a %n' {} +
     exit-status: 0
     stdout:
-    - '/^[46]00/'
+    - '!/^.*/'
     meta:
       Cat: 2
       CCI: CCI-000171
