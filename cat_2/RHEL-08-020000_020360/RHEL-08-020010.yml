@@ -5,12 +5,12 @@
 command:
   passwd_auth_bad_logon:
     title: RHEL-08-020010 | RHEL 8 must automatically lock an account when three unsuccessful logon attempts occur. | OS_ver < 8.2 passwd-auth
-    exec: grep -i pam_faillock.so /etc/pam.d/password-auth
+    exec: grep pam_faillock.so /etc/pam.d/password-auth
     exit-status: 0
     stdout:
-    - '/^auth required pam_faillock.so preauth dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\sdeny=[1-3]/'
-    - '/^auth required pam_faillock.so authfail dir={{ .Vars.rhel8stig_pam_faillock_dir }}/'
-    - '!/^#.*pam_faillock.so/'
+    - '/^auth\s+required\s+pam_faillock.so\s+preauth\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\sdeny=[1-3](\s|$)/'
+    - '/^auth\s+required\s+pam_faillock.so\s+authfail\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}/'
+    - '!/^\s*#.*pam_faillock.so/'
     meta:
       Cat: 2
       CCI: CCI-000044
@@ -23,12 +23,12 @@ command:
       Vul_ID: V-230332
   system_auth_bad_logon:
     title: RHEL-08-020010 | RHEL 8 must automatically lock an account when three unsuccessful logon attempts occur. | OS_ver < 8.2 system-auth
-    exec: grep -i pam_faillock.so /etc/pam.d/system-auth
+    exec: grep pam_faillock.so /etc/pam.d/system-auth
     exit-status: 0
     stdout:
-    - '/^auth required pam_faillock.so preauth dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\sdeny=[1-3]/'
-    - '/^auth required pam_faillock.so authfail dir={{ .Vars.rhel8stig_pam_faillock_dir }}/'
-    - '!/^#.*pam_faillock.so/'
+    - '/^auth\s+required\s+pam_faillock.so\s+preauth\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}.*\sdeny=[1-3](\s|$)/'
+    - '/^auth\s+required\s+pam_faillock.so\s+authfail\s+dir={{ .Vars.rhel8stig_pam_faillock_dir }}/'
+    - '!/^\s*#.*pam_faillock.so/'
     meta:
       Cat: 2
       CCI: CCI-000044

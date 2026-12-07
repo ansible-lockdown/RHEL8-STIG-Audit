@@ -15,7 +15,9 @@ command:
     - "{{ .Vars.os_gpg_key_pubkey_content }}"
     meta:
       Cat: 2
-      CCI: CCI-001749
+      CCI:
+      - CCI-001749
+      - CCI-003992
       NIST800-53R4: CM-5
       Group_Title: SRG-OS-000366-GPOS-00153
       Rule_ID: SV-256973r1017373_rule

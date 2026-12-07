@@ -14,7 +14,9 @@ command:
     - '!/.*:PermitRootLogin\s+[yY][eE][sS]/'
     meta:
       Cat: 2
-      CCI: CCI-000770
+      CCI:
+      - CCI-000770
+      - CCI-004045
       NIST800-53R4: IA-2
       Group_Title: SRG-OS-000109-GPOS-00056
       Rule_ID: SV-230296r1069322_rule

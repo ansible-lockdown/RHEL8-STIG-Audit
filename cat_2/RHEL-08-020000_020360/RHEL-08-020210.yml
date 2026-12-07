@@ -10,7 +10,9 @@ command:
     - '!/^.*/'
     meta:
       Cat: 2
-      CCI: CCI-000199
+      CCI:
+      - CCI-000199
+      - CCI-004066
       NIST800-53R4: IA-5
       Group_Title: SRG-OS-000076-GPOS-00044
       Rule_ID: SV-230367r1038967_rule

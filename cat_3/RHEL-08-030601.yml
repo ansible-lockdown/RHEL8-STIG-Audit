@@ -11,7 +11,7 @@ command:
     - '!/^GRUB_CMDLINE_LINUX=.*audit=0.*/'
     meta:
       Cat: 3
-      CCI: CCI-000366
+      CCI: CCI-000169
       NIST800-53R4: AU-12
       Group_Title:
       - SRG-OS-000062-GPOS-00031
@@ -34,7 +34,7 @@ command:
     - '!/^kernelopts=.*\saudit=0\s.*/'
     meta:
       Cat: 3
-      CCI: CCI-000366
+      CCI: CCI-000169
       NIST800-53R4: AU-12
       Group_Title:
       - SRG-OS-000062-GPOS-00031
