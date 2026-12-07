@@ -14,7 +14,9 @@ command:
     - '/^[sssd]certificate_verification = ocsp_dgst=sha1/'
     meta:
       Cat: 2
-      CCI: CCI-001948
+      CCI:
+      - CCI-001948
+      - CCI-004046
       NIST800-53R4: IA-2
       Group_Title:
       - SRG-OS-000375-GPOS-00160
