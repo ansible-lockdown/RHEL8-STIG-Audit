@@ -15,7 +15,9 @@ command:
     - '!/^\/etc\/sudoer.*:Defaults.*timestamp_timeout.*-\d/'
     meta:
       Cat: 2
-      CCI: CCI-002038
+      CCI:
+      - CCI-002038
+      - CCI-004895
       NIST800-53R4: IA-11
       Group_Title: SRG-OS-000373-GPOS-00156
       Rule_ID: SV-237643r1050789_rule

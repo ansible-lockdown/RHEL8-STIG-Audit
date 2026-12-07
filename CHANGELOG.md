@@ -45,6 +45,35 @@
   text's `ssh-keysign`. 020015 matched `unlock_time = ^[1-9]`, which no line can contain; it now
   requires an active `unlock_time = 0` and fails any non-zero value, and accepts any spacing around
   `=`. A full run adds 7 tests
+- **RHEL-08-030610 could not fail a host with a world-readable custom rules file.** One test
+  compared multi-line `stat` output with `le: 600`, which the audit binary rejects as a stdout
+  matcher, so it errored on every host. The other passed when any one file in
+  `/etc/audit/rules.d/` was `600` or `400`, so a `custom.rules` at `0644` passed. Two tests now
+  list every `*.rules` file in `rules.d`, and `auditd.conf`, whose mode is more permissive than
+  `0600`, and pass only when the list is empty
+- **RHEL-08-010423 could never pass.** Its running-value test grepped for `slub_debug` and then
+  required `init_on_free=1` both to appear and not to appear. Its configuration test matched
+  `GRUB_CMDLINE_LINUX*`, and needed whitespace after `init_on_free=1`, so the value at the end of
+  the quoted line failed. The configuration test now reads the check text's `GRUB_CMDLINE_LINUX`
+  line and accepts the argument in any position. The running-value test reads `kernelopts` in the
+  GRUB environment block, which is what `grubby --update-kernel=ALL` from the fix text changes. Its
+  first block also gains the CCI it was missing
+- **RHEL-08-010141 did not read `grub.cfg`, which is what its check text inspects.** A new test
+  reads `superusers` from `grub.cfg` in the bootloader directory and fails when it is missing or
+  has no name
+- **RHEL-08-020010, RHEL-08-020012, RHEL-08-020014 and RHEL-08-020016 shared the faults fixed in
+  RHEL-08-020018 to RHEL-08-020022.** Three ran `grep -i dir`, which drops the
+  `account required pam_faillock.so` line they then required, and all four used single spaces
+  where PAM files align columns. RHEL-08-020012 matched `fail_interval=(^[1-8]...)`, which no line
+  can contain, and RHEL-08-020016's `system-auth` test checked `unlock_time` instead of `dir`. Each
+  now runs `grep pam_faillock.so` and accepts any whitespace. `deny` must be 1 to 3,
+  `fail_interval` 1 to 900, `unlock_time=0` on both the `preauth` and `authfail` lines for 020014,
+  and 020016 requires `dir=` on both lines and fails `/var/run/faillock`. These apply only to RHEL
+  8.0 and 8.1
+- **36 tests carried CCIs that differ from the benchmark.** Most listed one CCI where V2R8 lists
+  two, and seven named a different one (RHEL-08-010090, RHEL-08-010373, RHEL-08-010374,
+  RHEL-08-010420, RHEL-08-020031, RHEL-08-030601, RHEL-08-030740). Each CCI list is now set from the
+  V2R8 XCCDF, and RHEL-08-020310's `Group_Title` is SRG-OS-000480-GPOS-00226
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 

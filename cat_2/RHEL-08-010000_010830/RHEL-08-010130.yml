@@ -11,7 +11,9 @@ command:
     - '!/^SHA_CRYPT_M(A|I)(N|X)_ROUNDS ([1-9][0-9]{0,4}$)/'
     meta:
       Cat: 2
-      CCI: CCI-000196
+      CCI:
+      - CCI-000196
+      - CCI-004062
       NIST800-53R4: IA-5
       Group_Title: SRG-OS-000073-GPOS-00041
       Rule_ID: SV-230233r1044790_rule
