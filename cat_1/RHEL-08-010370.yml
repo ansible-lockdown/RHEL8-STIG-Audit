@@ -22,11 +22,17 @@ command:
       Vul_ID: V-230264
   gpg_check_repos:
     title: RHEL-08-010370 | RHEL 8 must prevent the installation of software, patches, service packs, device drivers, or operating system components from a repository without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. | repo_check
-    exec: grep -cR '.*gpgcheck.*=0' /etc/yum.repos.d/*.repo
+    exec: |
+      find /etc/yum.repos.d -name '*.repo' -type f -exec awk '
+        function close_sec() { if (sec != "" && !has) print "missing " sec; sec = "" }
+        FNR == 1 { close_sec() }
+        /^[[:space:]]*\[/ { close_sec(); sec = FILENAME " " $0; has = 0; next }
+        /^[[:space:]]*gpgcheck[[:space:]]*=/ { has = 1; v = $0; sub(/^[^=]*=/, "", v); gsub(/[[:space:]]/, "", v); v = tolower(v); if (v != "1") print "disabled " sec }
+        END { close_sec() }' {} +
+    exit-status: 0
     timeout: {{ .Vars.timeout_ms }}
-    exit-status: 1
     stdout:
-    - '!/.*[1-9][0-9]*$/'
+    - '!/^(missing|disabled) /'
     meta:
       Cat: 1
       CCI:
@@ -39,11 +45,11 @@ command:
       Vul_ID: V-230264
   dnf_conf_gpgcheck:
     title: RHEL-08-010370 | RHEL 8 must prevent the installation of software, patches, service packs, device drivers, or operating system components from a repository without verification they have been digitally signed using a certificate that is issued by a Certificate Authority (CA) that is recognized and approved by the organization. | dnf_conf
-    exec: grep -i ^gpgcheck /etc/dnf/dnf.conf
+    exec: |
+      awk '/^[[:space:]]*gpgcheck[[:space:]]*=/ { n++; v = $0; sub(/^[^=]*=/, "", v); gsub(/[[:space:]]/, "", v); v = tolower(v); if (v != "1") bad++ } END { print ((n > 0 && bad == 0) ? "gpgcheck enabled" : "gpgcheck not enabled") }' /etc/dnf/dnf.conf
     exit-status: 0
     stdout:
-    - '/^gpgcheck.*1/'
-    - '!/^gpgcheck.*0/'
+    - '/^gpgcheck enabled$/'
     meta:
       Cat: 1
       CCI:
