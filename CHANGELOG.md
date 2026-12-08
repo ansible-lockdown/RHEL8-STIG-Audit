@@ -75,6 +75,17 @@
   RHEL-08-010420, RHEL-08-020031, RHEL-08-030601, RHEL-08-030740). Each CCI list is now set from the
   V2R8 XCCDF, and RHEL-08-020310's `Group_Title` is SRG-OS-000480-GPOS-00226
 
+- **The GPG check tests missed repositories with no `gpgcheck` and spaced or indented values.**
+  RHEL-08-010370's repository test counted only lines matching `gpgcheck=0` with no space, so
+  `gpgcheck = 0`, a repository section with no `gpgcheck` line, or one with only a commented line
+  passed, where the check text calls a missing option a finding and accepts only `1`. Its `dnf.conf`
+  test and RHEL-08-010371's matched only unindented lines. The repository test now reads every
+  section of every `/etc/yum.repos.d/*.repo` file and fails any section that does not set
+  `gpgcheck=1`; the `dnf.conf` tests read every active line at any indentation, RHEL-08-010371
+  accepting `1`, `true` or `yes` as its check text does. The `dnf config-manager --dump` tests are
+  unchanged. Under syver 0.16.0 the new tests were right on all 12 fixtures; the old ones were wrong
+  on four
+
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 
 - the parent company name is Quantum Sky, not Tyto Athene. Renamed in `LICENSE`, the only place this
