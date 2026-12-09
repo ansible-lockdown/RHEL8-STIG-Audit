@@ -106,6 +106,17 @@ directories.
   V2R9 XCCDF. RHEL-08-020310's `Group_Title` is SRG-OS-000480-GPOS-00226, and the titles of
   RHEL-08-010379, RHEL-08-010383 and RHEL-08-010384 keep the benchmark's quotes
 
+- **The GPG check tests missed repositories with no `gpgcheck` and spaced or indented values.**
+  RHEL-08-010370's repository test counted only lines matching `gpgcheck=0` with no space, so
+  `gpgcheck = 0`, a repository section with no `gpgcheck` line, or one with only a commented line
+  passed, where the check text calls a missing option a finding and accepts only `1`. Its `dnf.conf`
+  test and RHEL-08-010371's matched only unindented lines. The repository test now reads every
+  section of every `/etc/yum.repos.d/*.repo` file and fails any section that does not set
+  `gpgcheck=1`; the `dnf.conf` tests read every active line at any indentation, RHEL-08-010371
+  accepting `1`, `true` or `yes` as its check text does. The `dnf config-manager --dump` tests are
+  unchanged. Under syver 0.16.0 the new tests were right on all 12 fixtures; the old ones were wrong
+  on four
+
 ## STIG V2R8 - 2026 October - Goss documentation links
 
 - **three documentation links pointed at the pre-fork repository.** `README.md` and two references
