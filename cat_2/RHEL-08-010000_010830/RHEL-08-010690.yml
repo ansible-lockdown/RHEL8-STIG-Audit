@@ -8,7 +8,9 @@ command:
       awk -F: '($3 >= 1000) && ($7 !~ /nologin/) { print $1 " " $4 " " $6 }' /etc/passwd | while read -r u gid home; do
         [ -d "$home" ] || continue
         grep -sHE '^[[:space:]]*(export[[:space:]]+)?PATH=' "$home"/.[!.]* | while IFS= read -r line; do
-          file=${line%%:*}; val=${line#*PATH=}; val=$(printf '%s' "$val" | tr -d "\"'")
+          file=${line%%:*}
+          case "$file" in */.bash_history) continue ;; esac
+          val=${line#*PATH=}; val=${val%%;*}; val=${val%%[[:space:]]#*}; val=$(printf '%s' "$val" | tr -d "\"' ")
           printf '%s\n' "$val" | tr ':' '\n' | while read -r p; do
             case "$p" in
               ''|'$PATH'|'${PATH}'|'$HOME'|'$HOME/'*|'${HOME}'|'${HOME}/'*|'~'|'~/'*|"$home"|"$home"/*) ;;

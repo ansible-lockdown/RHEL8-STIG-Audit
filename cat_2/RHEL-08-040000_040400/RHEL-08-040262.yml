@@ -4,7 +4,7 @@
   {{ if .Vars.RHEL_08_040262 }}
 command:
   net_ipv6_conf_default_accept_ra_live:
-    title: RHEL-08-040262 | RHEL 8 must not accept router advertisements on all IPv6 interfaces by default. | live_check | live
+    title: RHEL-08-040262 | RHEL 8 must not accept router advertisements on all IPv6 interfaces by default. | live_check
     exec: |
       if [ ! -d /proc/sys/net/ipv6 ] || [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null)" = 1 ]; then echo "OK - IPv6 is disabled, not applicable"
       else v=$(sysctl -n net.ipv6.conf.default.accept_ra); if [ "$v" = 0 ]; then echo "OK - net.ipv6.conf.default.accept_ra = 0"; else echo "Fail - net.ipv6.conf.default.accept_ra = $v"; fi; fi
