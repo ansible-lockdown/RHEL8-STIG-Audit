@@ -7,7 +7,13 @@ command:
     exec: stat -c "%G %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
     exit-status: 0
     stdout:
-    - '/^root/'
+    - '/^root \/sbin\/auditctl$/'
+    - '/^root \/sbin\/aureport$/'
+    - '/^root \/sbin\/ausearch$/'
+    - '/^root \/sbin\/autrace$/'
+    - '/^root \/sbin\/auditd$/'
+    - '/^root \/sbin\/rsyslogd$/'
+    - '/^root \/sbin\/augenrules$/'
     meta:
       Cat: 2
       CCI: CCI-001493

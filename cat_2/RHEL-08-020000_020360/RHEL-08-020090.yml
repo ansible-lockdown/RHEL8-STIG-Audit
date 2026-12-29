@@ -5,13 +5,19 @@
 command:
   pki_auth_sssd:
     title: RHEL-08-020090 | RHEL 8 must map the authenticated identity to the user or group account for PKI-based authentication.
-    exec: cat /etc/sssd/sssd.conf
+    exec: |
+      awk '/^[[:space:]]*\[/ { sec = $0; gsub(/[[:space:]]/, "", sec); next }
+        sec ~ /^\[certmap\// && /^[[:space:]]*matchrule[[:space:]]*=/ { m[sec] = 1 }
+        sec ~ /^\[certmap\// && /^[[:space:]]*maprule[[:space:]]*=/ { p[sec] = 1 }
+        sec ~ /^\[certmap\// && /^[[:space:]]*domains[[:space:]]*=/ { d[sec] = 1 }
+        END {
+          for (s in m) if ((s in p) && (s in d)) { print "compliant: " s; ok = 1 }
+          if (!ok) print "finding: no certmap section has matchrule, maprule and domains"
+        }' /etc/sssd/sssd.conf
     exit-status: 0
     stdout:
-    - '/^\[certmap\/.*\/.*\]/'
-    - '/^matchrule =/'
-    - '/^maprule =/'
-    - '/^domains =/'
+    - '/^compliant: /'
+    - '!/^finding/'
     meta:
       Cat: 2
       CCI: CCI-000187

@@ -25,7 +25,7 @@ command:
     exec: grep -i Ciphers /etc/crypto-policies/back-ends/opensshserver.config
     exit-status: 0
     stdout:
-    - '/^CRYPTO_POLICY=.*-oCiphers=aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr.*-o/'
+    - '/^CRYPTO_POLICY=.*-oCiphers=aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr([^-,@.a-z0-9]|$)/'
     meta:
       Cat: 1
       CCI: CCI-001453

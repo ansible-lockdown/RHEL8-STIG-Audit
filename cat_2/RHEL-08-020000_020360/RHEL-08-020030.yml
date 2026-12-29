@@ -8,7 +8,7 @@ command:
     exec: gsettings get org.gnome.desktop.screensaver lock-enabled
     exit-status: 0
     stdout:
-    - '!/^true/'
+    - '/^true$/'
     meta:
       Cat: 2
       CCI: CCI-000056

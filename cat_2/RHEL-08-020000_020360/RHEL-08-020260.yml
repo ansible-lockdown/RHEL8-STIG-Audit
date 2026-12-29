@@ -1,14 +1,20 @@
 ---
 
 {{ if .Vars.RHEL_08_020260 }}
-file:
-  /etc/default/useradd:
+command:
+  useradd_inactive:
     title: RHEL-08-020260 | RHEL 8 account identifiers (individuals, groups, roles, and devices) must be disabled after 35 days of inactivity.
-    exists: true
-    contents:
-    - '/^INACTIVE=([1-9]|[1-2][0-9]|3[0-5])$/'
-    - '!/^INACTIVE.*-/'
-    - '!/^INACTIVE=(3[6-9]|[4-9][0-9]|[1-9][0-9]{2,9})/'
+    exec: |
+      awk '/^INACTIVE=/ { v = substr($0, 10); gsub(/[[:space:]]/, "", v); set = 1 }
+        END {
+          if (!set) print "finding: INACTIVE not set"
+          else if (v !~ /^[0-9]+$/ || v + 0 > 35) print "finding: INACTIVE=" v
+          else print "compliant: INACTIVE=" v
+        }' /etc/default/useradd
+    exit-status: 0
+    stdout:
+    - '/^compliant: /'
+    - '!/^finding/'
     meta:
       Cat: 2
       CCI:

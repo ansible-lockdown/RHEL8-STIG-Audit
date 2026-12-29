@@ -3,26 +3,17 @@
 {{ if .Vars.RHEL_08_010680 }}
 command:
   more_then_2_nameservers:
-    title: RHEL-08-010680 | For RHEL 8 systems using Domain Name Servers (DNS) resolution, at least two name servers must be configured. | resolv 2+ nameservers
-    exec: grep -c '^nameserver' /etc/resolv.conf
+    title: RHEL-08-010680 | For RHEL 8 systems using Domain Name Servers (DNS) resolution, at least two name servers must be configured. | nsswitch and resolv.conf
+    exec: |
+      if grep -qE '^[[:space:]]*hosts:.*[[:space:]]dns([[:space:]]|$)' /etc/nsswitch.conf; then
+        n=$(grep -cE '^[[:space:]]*nameserver[[:space:]]' /etc/resolv.conf)
+        if [ "$n" -ge 2 ]; then echo "OK - dns with $n name servers"; else echo "Fail - dns with $n name servers"; fi
+      elif [ -s /etc/resolv.conf ]; then echo "Fail - no dns in nsswitch.conf and resolv.conf is not empty"
+      else echo "OK - local resolution and resolv.conf is empty"; fi
     exit-status: 0
     stdout:
-    - '/[2-9]/'
-    - '!/[0-1]/'
-    meta:
-      Cat: 2
-      CCI: CCI-000366
-      NIST800-53R4: CM-6
-      Group_Title: SRG-OS-000480-GPOS-00227
-      Rule_ID: SV-230316r1044801_rule
-      STIG_ID: RHEL-08-010680
-      Vul_ID: V-230316
-file:
-  /etc/nsswitch.conf:
-    title: RHEL-08-010680 | For RHEL 8 systems using Domain Name Servers (DNS) resolution, at least two name servers must be configured. | nsswitch dns check
-    exists: true
-    contents:
-    - '/hosts\:\s*.*dns/'
+    - '/^OK - /'
+    - '!/^Fail/'
     meta:
       Cat: 2
       CCI: CCI-000366

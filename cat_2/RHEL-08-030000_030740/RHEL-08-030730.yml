@@ -4,11 +4,17 @@
 command:
   auditd_conf_space_left:
     title: RHEL-08-030730 | RHEL 8 must take action when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity.
-    exec: grep -iw space_left /etc/audit/auditd.conf
+    exec: |
+      awk '/^[[:space:]]*space_left[[:space:]]*=/ { v = $0; sub(/^[^=]*=/, "", v); gsub(/[[:space:]]/, "", v); n++; if (v != "25%") bad = bad " " v }
+        END {
+          if (!n) print "finding: space_left not set"
+          else if (bad != "") print "finding: space_left =" bad
+          else print "compliant: space_left = 25%"
+        }' /etc/audit/auditd.conf
     exit-status: 0
     stdout:
-    - '/^space_left = 25%/'
-    - '!/^space_left = ([0-9]|1[0-9]|2[0-4])%'
+    - '/^compliant: /'
+    - '!/^finding/'
     meta:
       Cat: 2
       CCI: CCI-001855

@@ -4,10 +4,29 @@
 command:
   audit_log_group:
     title: RHEL-08-030090 | RHEL 8 audit logs must be group-owned by root to prevent unauthorized read access.
-    exec: stat -c "%G" /var/log/audit/audit.log
+    exec: |
+      f=$(awk -F'=' '/^[[:space:]]*log_file[[:space:]]*=/ { gsub(/[[:space:]]/, "", $2); print $2 }' /etc/audit/auditd.conf); f=${f:-/var/log/audit/audit.log}
+      stat -c '%G' "$f"
     exit-status: 0
     stdout:
-    - root
+    - '/^root$/'
+    meta:
+      Cat: 2
+      CCI: CCI-000162
+      NIST800-53R4: AU-9
+      Group_Title:
+      - SRG-OS-000057-GPOS-00027
+      - SRG-OS-000058-GPOS-00028
+      - SRG-OS-000059-GPOS-00029
+      Rule_ID: SV-230398r1017204_rule
+      STIG_ID: RHEL-08-030090
+      Vul_ID: V-230398
+  audit_conf_log_group:
+    title: RHEL-08-030090 | RHEL 8 audit logs must be group-owned by root to prevent unauthorized read access. | auditd conf
+    exec: grep log_group /etc/audit/auditd.conf
+    exit-status: 0
+    stdout:
+    - '/^log_group = root/'
     meta:
       Cat: 2
       CCI: CCI-000162

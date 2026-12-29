@@ -17,4 +17,20 @@ mount:
       Rule_ID: SV-230510r958804_rule
       STIG_ID: RHEL-08-040122
       Vul_ID: V-230510
+command:
+  dev_shm_noexec_fstab:
+    title: RHEL-08-040122 | RHEL 8 must mount /dev/shm with the noexec option. | fstab
+    exec: |
+      [ ! -f /etc/fstab ] || awk '$2 == "/dev/shm" && $4 !~ /(^|,)noexec(,|$)/ { print "finding: " $0 }' /etc/fstab
+    exit-status: 0
+    stdout:
+    - '!/^finding/'
+    meta:
+      Cat: 2
+      CCI: CCI-001764
+      NIST800-53R4: CM-7
+      Group_Title: SRG-OS-000368-GPOS-00154
+      Rule_ID: SV-230510r958804_rule
+      STIG_ID: RHEL-08-040122
+      Vul_ID: V-230510
 {{ end }}

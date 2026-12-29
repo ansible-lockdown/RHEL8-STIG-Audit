@@ -4,10 +4,12 @@
 command:
   audit_log_dir_group:
     title: RHEL-08-030110 | RHEL 8 audit log directory must be group-owned by root to prevent unauthorized read access.
-    exec: stat -c "%G" /var/log/audit
+    exec: |
+      f=$(awk -F'=' '/^[[:space:]]*log_file[[:space:]]*=/ { gsub(/[[:space:]]/, "", $2); print $2 }' /etc/audit/auditd.conf); f=${f:-/var/log/audit/audit.log}
+      stat -c '%G' "$(dirname "$f")"
     exit-status: 0
     stdout:
-    - root
+    - '/^root$/'
     meta:
       Cat: 2
       CCI: CCI-000162

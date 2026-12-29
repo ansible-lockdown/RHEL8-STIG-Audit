@@ -85,6 +85,38 @@
   accepting `1`, `true` or `yes` as its check text does. The `dnf config-manager --dump` tests are
   unchanged. Under syver 0.16.0 the new tests were right on all 12 fixtures; the old ones were wrong
   on four
+- **Four CAT I tests could not report the state they check.** RHEL-08-010275 passed any
+  `named.conf` that mentioned crypto-policies, including a commented include; it now passes when
+  bind is not installed or the include is active, as the check text says. RHEL-08-010290 asserted
+  `-oMACS=` where the backend writes `-oMACs=`, so it failed every compliant host, and it and
+  RHEL-08-010291 accepted extra algorithms after the required list. RHEL-08-040171 did not parse
+  and, once parsed, ran `grep` without `-r` and failed on the `locks` directory
+- **Nine tests passed hosts the check text fails.** RHEL-08-020352 globbed `/home/*.*`, which
+  matches no normal home; RHEL-08-030640 accepted any tool once one line began with `root`;
+  RHEL-08-010741 compared files to the home directory's group rather than the owner's groups;
+  RHEL-08-010690 flagged only quoted paths; RHEL-08-010770 passed when any one file was compliant;
+  RHEL-08-030730 passed a second `space_left` line; RHEL-08-040310 passed the stock `aide.conf`;
+  RHEL-08-020090 accepted the certmap keys spread across sections; RHEL-08-010740 compared the
+  home's UID to its GID instead of the owner's primary group. Each now reads what the check text
+  reads and fails on any non-compliant line. RHEL-08-040300 and RHEL-08-040310 resolve every AIDE
+  selection line through its rule groups, so a compliant file in any layout passes
+- **Four tests could not pass correct output.** RHEL-08-020082 put `exec` on a file resource and
+  errored, RHEL-08-030690 expected literal brackets and grepped `/etc/rsyslog/d.*.conf`,
+  RHEL-08-020030 asserted the inverse of the check, and RHEL-08-020050 was inverted and did not
+  parse. RHEL-08-030690 now greps for `@@` in `rsyslog.conf` and `rsyslog.d` as the check text
+  does
+- **Stricter or relocated settings failed.** RHEL-08-020260 rejected `INACTIVE=0`, which the check
+  text allows. RHEL-08-030070 and RHEL-08-030120 required the literal modes `600` and `700`, so
+  `0400` and `0500` failed, and RHEL-08-030070 to RHEL-08-030120 read `/var/log/audit` even when
+  `log_file` names another path. They now read `log_file` first and accept any stricter mode. The
+  `log_group = root` test moves from RHEL-08-030070 to RHEL-08-030090, whose fix text sets it
+- **Not-applicable hosts failed.** RHEL-08-030603 failed a host without USBGuard, RHEL-08-010680 a
+  host using local resolution with an empty `resolv.conf`, and the seven IPv6 tests (RHEL-08-040210,
+  RHEL-08-040240, RHEL-08-040250, RHEL-08-040260, RHEL-08-040261, RHEL-08-040262, RHEL-08-040280) a
+  host with IPv6 disabled. Each now passes in the not-applicable case and checks fully otherwise.
+  RHEL-08-040120 to RHEL-08-040122 also check the `/etc/fstab` entry for `/dev/shm`, as the check
+  text does. Under syver 0.16.0 every changed test was run against compliant and non-compliant
+  planted states, and a full run adds 11 tests with no file errors
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 
