@@ -4,10 +4,14 @@
 command:
   audit_log_dir_perms:
     title: RHEL-08-030120 | RHEL 8 audit log directory must have a mode of 0700 or less permissive to prevent unauthorized read access.
-    exec: stat -c "%a" /var/log/audit
+    exec: |
+      f=$(awk -F'=' '/^[[:space:]]*log_file[[:space:]]*=/ { gsub(/[[:space:]]/, "", $2); print $2 }' /etc/audit/auditd.conf); f=${f:-/var/log/audit/audit.log}
+      d=$(dirname "$f"); m=$(stat -c '%a' "$d") || exit 1
+      if [ $(( 0$m & 0077 )) -eq 0 ]; then echo "compliant: $m $d"; else echo "finding: $m $d"; fi
     exit-status: 0
     stdout:
-    - "700"
+    - '/^compliant: /'
+    - '!/^finding/'
     meta:
       Cat: 2
       CCI: CCI-000162

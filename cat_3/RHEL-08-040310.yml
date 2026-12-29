@@ -4,11 +4,29 @@
 command:
   aide_conf_acl:
     title: RHEL-08-040310 | The RHEL 8 file integrity tool must be configured to verify Access Control Lists (ACLs).
-    exec: grep -i acl /etc/aide.conf
+    exec: |
+      awk -v want=acl '
+      function has(expr,   n, i, t, a) {
+        n = split(expr, a, /[+]/)
+        for (i = 1; i <= n; i++) {
+          t = a[i]; gsub(/[[:space:]]/, "", t)
+          if (t == want) return 1
+          if ((t in grp) && !(t in seen)) { seen[t] = 1; if (has(grp[t])) return 1 }
+        }
+        return 0
+      }
+      BEGIN { grp["R"] = "p+i+n+u+g+s+m+c+acl+selinux+xattrs+md5"; grp["L"] = "p+i+n+u+g+acl+selinux+xattrs"; grp[">"] = "p+u+g+i+n+S+acl+selinux+xattrs" }
+      /^[[:space:]]*#/ || /^[[:space:]]*$/ || /^[[:space:]]*@@/ { next }
+      /^[[:space:]]*[A-Za-z_][A-Za-z0-9_]*[[:space:]]*=/ { name = $0; sub(/[[:space:]]*=.*/, "", name); gsub(/[[:space:]]/, "", name); def = $0; sub(/^[^=]*=/, "", def); grp[name] = def; next }
+      /^[[:space:]]*=?\// { sel++; split("", seen); if (!has($NF)) { bad++; print "finding: " $0 } }
+      END {
+        if (!sel) print "finding: no selection lines"
+        else if (!bad) print "compliant: " sel " selection lines include " want
+      }' /etc/aide.conf
     exit-status: 0
     stdout:
-    - '/^[^#].*=.*\+acl.*/'
-    - '!/^[^#].*=.*-acl.*/'
+    - '/^compliant: /'
+    - '!/^finding/'
     meta:
       Cat: 3
       CCI: CCI-000366

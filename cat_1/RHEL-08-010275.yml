@@ -3,14 +3,15 @@
 {{ if .Vars.RHEL_08_010275 }}
 command:
   bind_crypto_policy:
-    title: RHEL-08-010275 | RHEL 8 must implement DoW-approved encryption in the bind package. | check crypto-policies backend
-    exec: grep -r crypto-policies /etc/named.conf 2>/dev/null || echo "bind not installed or not configured"
-    exit-status:
-      or:
-      - 0
-      - 1
+    title: RHEL-08-010275 | RHEL 8 must implement DoW-approved encryption in the bind package. | check crypto-policies include
+    exec: |
+      if ! rpm -q bind >/dev/null 2>&1; then echo "OK - bind not installed"
+      elif grep -qE '^[[:blank:]]*include[[:blank:]]+"/etc/crypto-policies/back-ends/bind.config";' /etc/named.conf 2>/dev/null; then echo "OK - bind includes the crypto policy"
+      else echo "Fail - bind does not include the crypto policy"; fi
+    exit-status: 0
     stdout:
-    - '/crypto-policies\/back-ends\/bind.config|bind not installed/'
+    - '/^OK - /'
+    - '!/^Fail/'
     meta:
       Cat: 1
       CCI: CCI-002418

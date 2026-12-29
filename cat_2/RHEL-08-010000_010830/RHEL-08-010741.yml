@@ -5,11 +5,16 @@
 command:
   home_dir_750_group:
     title: RHEL-08-010741 | RHEL 8 must be configured so that all files and directories contained in local interactive user home directories are group-owned by a group of which the home directory owner is a member.
-    exec: for dir in `ls /home`; do export home_group=`stat --printf='%G' /home/$dir` && find /home/$dir -not -group $home_group; done
+    exec: |
+      awk -F: '($3 >= 1000) && ($7 !~ /nologin/) { print $1 " " $4 " " $6 }' /etc/passwd | while read -r u gid home; do
+        [ -d "$home" ] || continue
+        args=""; for g in $(id -G "$u"); do args="$args ! -group $g"; done
+        find "$home" $args -printf "finding: %p %g\n"
+      done; true
     timeout: {{ .Vars.timeout_ms }}
     exit-status: 0
     stdout:
-    - '!/^.*/'
+    - '!/^finding/'
     meta:
       Cat: 2
       CCI: CCI-000366
