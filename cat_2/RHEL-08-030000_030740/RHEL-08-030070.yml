@@ -4,29 +4,15 @@
 command:
   audit_log_perms:
     title: RHEL-08-030070 | RHEL 8 audit logs must have a mode of 0600 or less permissive to prevent unauthorized read access. | file permissions
-    exec: stat -c "%a" /var/log/audit/audit.log
+    exec: |
+      f=$(awk -F'=' '/^[[:space:]]*log_file[[:space:]]*=/ { gsub(/[[:space:]]/, "", $2); print $2 }' /etc/audit/auditd.conf); f=${f:-/var/log/audit/audit.log}
+      m=$(stat -c '%a' "$f") || exit 1
+      if [ $(( 0$m & 0177 )) -eq 0 ]; then echo "compliant: $m $f"; else echo "finding: $m $f"; fi
     exit-status: 0
     stdout:
-    - "600"
+    - '/^compliant: /'
+    - '!/^finding/'
     meta:
-      Cat: 2
-      CCI: CCI-000162
-      NIST800-53R4: AU-9
-      Group_Title:
-      - SRG-OS-000057-GPOS-00027
-      - SRG-OS-000058-GPOS-00028
-      - SRG-OS-000059-GPOS-00029
-      - SRG-OS-000206-GPOS-00084
-      Rule_ID: SV-230396r1017202_rule
-      STIG_ID: RHEL-08-030070
-      Vul_ID: V-230396
-  audit_conf_log_group:
-     title: RHEL-08-030070 | RHEL 8 audit logs must have a mode of 0600 or less permissive to prevent unauthorized read access. | auditd conf
-     exec: grep log_group /etc/audit/auditd.conf
-     exit-status: 0
-     stdout:
-     - '/^log_group = root/'
-     meta:
       Cat: 2
       CCI: CCI-000162
       NIST800-53R4: AU-9

@@ -4,10 +4,12 @@
 command:
   audit_log_owner:
     title: RHEL-08-030080 | RHEL 8 audit logs must be owned by root to prevent unauthorized read access.
-    exec: stat -c "%U" /var/log/audit/audit.log
+    exec: |
+      f=$(awk -F'=' '/^[[:space:]]*log_file[[:space:]]*=/ { gsub(/[[:space:]]/, "", $2); print $2 }' /etc/audit/auditd.conf); f=${f:-/var/log/audit/audit.log}
+      stat -c '%U' "$f"
     exit-status: 0
     stdout:
-    - root
+    - '/^root$/'
     meta:
       Cat: 2
       CCI: CCI-000162
