@@ -117,6 +117,11 @@
   RHEL-08-040120 to RHEL-08-040122 also check the `/etc/fstab` entry for `/dev/shm`, as the check
   text does. Under syver 0.16.0 every changed test was run against compliant and non-compliant
   planted states, and a full run adds 11 tests with no file errors
+- **RHEL-08-020200 failed compliant values from 10 to 59.** Its pattern `([1-9]|[1-5]|[0-9]|60)`
+  allowed only one digit or 60, and its negative pattern `[1-9]{2,9}` also matched values with no
+  zero digit, such as 33. The check text fails only a value above 60 or a commented line. The test
+  now accepts 1 to 60 and fails 61 and above; 0 still fails, as on the V2R9 audit branch. Under
+  syver 0.16.0 the old test failed 10, 30, 33 and 59, and the new one passes them
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 
