@@ -3,7 +3,7 @@
 {{ if .Vars.RHEL_08_040280 }}
 command:
   net_ipv6_conf_all_accept_redirects_live:
-    title: RHEL-08-040280 | RHEL 8 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages. | live_check | live
+    title: RHEL-08-040280 | RHEL 8 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages. | live_check
     exec: |
       if [ ! -d /proc/sys/net/ipv6 ] || [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null)" = 1 ]; then echo "OK - IPv6 is disabled, not applicable"
       else v=$(sysctl -n net.ipv6.conf.all.accept_redirects); if [ "$v" = 0 ]; then echo "OK - net.ipv6.conf.all.accept_redirects = 0"; else echo "Fail - net.ipv6.conf.all.accept_redirects = $v"; fi; fi
