@@ -4,7 +4,8 @@
 command:
   validate_unnecessary_echo:
     title: RHEL-08-020352 | RHEL 8 must set the umask value to 077 for all local interactive user accounts.
-    exec: grep -ir umask /home/*.* | grep -v '.bash_history'
+    exec: |
+      grep -ir '^umask' /home | grep -v '.bash_history' | grep -viE ':umask[[:space:]]+0?077[[:space:]]*$'
     exit-status:
       or:
       - 0

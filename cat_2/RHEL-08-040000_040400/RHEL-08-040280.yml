@@ -1,10 +1,16 @@
 ---
 
 {{ if .Vars.RHEL_08_040280 }}
-kernel-param:
-  net.ipv6.conf.all.accept_redirects:
+command:
+  net_ipv6_conf_all_accept_redirects_live:
     title: RHEL-08-040280 | RHEL 8 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages. | live_check
-    value: '0'
+    exec: |
+      if [ ! -d /proc/sys/net/ipv6 ] || [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null)" = 1 ]; then echo "OK - IPv6 is disabled, not applicable"
+      else v=$(sysctl -n net.ipv6.conf.all.accept_redirects); if [ "$v" = 0 ]; then echo "OK - net.ipv6.conf.all.accept_redirects = 0"; else echo "Fail - net.ipv6.conf.all.accept_redirects = $v"; fi; fi
+    exit-status: 0
+    stdout:
+    - '/^OK - /'
+    - '!/^Fail/'
     meta:
       Cat: 2
       CCI: CCI-000366
@@ -13,17 +19,19 @@ kernel-param:
       Rule_ID: SV-230544r1017306_rule
       STIG_ID: RHEL-08-040280
       Vul_ID: V-230544
-command:
   ipv6_all_accept_redirects_check:
     title: RHEL-08-040280 | RHEL 8 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages. | file_check
-    exec: grep -iR net.ipv6.conf.all.accept_redirects /run/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf /etc/sysctl.d/*.conf
+    exec: |
+      if [ ! -d /proc/sys/net/ipv6 ] || [ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null)" = 1 ]; then echo "OK - IPv6 is disabled, not applicable"
+      else grep -s net.ipv6.conf.all.accept_redirects /run/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf /etc/sysctl.d/*.conf; fi
     exit-status:
       or:
       - 0
+      - 1
       - 2
     stdout:
-    - '/.*:(\s|)net.ipv6.conf.all.accept_redirects( |)=( |)0/'
-    - '!/.*:(\s|)net.ipv6.conf.all.accept_redirects( |)=( |)1/'
+    - '/^(OK - IPv6 is disabled|[^#]*:\s*net\.ipv6\.conf\.all\.accept_redirects\s*=\s*0\s*$)/'
+    - '!/^[^#]*:\s*net\.ipv6\.conf\.all\.accept_redirects\s*=\s*[1-9]/'
     meta:
       Cat: 2
       CCI: CCI-000366

@@ -5,11 +5,14 @@
 command:
   init_file_740_less:
     title: RHEL-08-010770 | All RHEL 8 local initialization files must have mode 0740 or less permissive.
-    exec: for file_init in `find /home/* -maxdepth 1 -type f -name ".*" -exec ls {} \;`; do stat -c '%a %n' $file_init; done
+    exec: |
+      awk -F: '($3 >= 1000) && ($7 !~ /nologin/) { print $1 " " $4 " " $6 }' /etc/passwd | while read -r u gid home; do
+        [ -d "$home" ] && find "$home" -maxdepth 1 -type f -name '.*' -perm /037 -printf 'finding: %m %p\n'
+      done; true
     timeout: {{ .Vars.timeout_ms }}
     exit-status: 0
     stdout:
-    - '/^[0-7][0,1,2,4,5]0/'
+    - '!/^finding/'
     meta:
       Cat: 2
       CCI: CCI-000366

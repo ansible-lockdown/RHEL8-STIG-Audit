@@ -5,11 +5,11 @@
 command:
   gui_ctrl_alt_del:
     title: RHEL-08-040171 | The x86 Ctrl-Alt-Delete key sequence in RHEL 8 must be disabled if a graphical user interface is installed.
-    exec: grep logout /etc/dconf/db/local.d/*
+    exec: grep -r logout /etc/dconf/db/local.d/*
     exit-status: 0
     stdout:
-    - '/^logout=\'\'$/'
-    - '!/logout=\'.*\'/'
+    - '/:logout=''''$/'
+    - '!/:logout=''[^'']+''/'
     meta:
       Cat: 1
       CCI: CCI-000366
