@@ -148,6 +148,12 @@ directories.
   RHEL-08-040120 to RHEL-08-040122 also check the `/etc/fstab` entry for `/dev/shm`, as the check
   text does. Under syver 0.16.0 every changed test was run against compliant and non-compliant
   planted states, and a full run adds 11 tests with no file errors
+- **RHEL-08-010770 and RHEL-08-020180 skipped root.** Both selected accounts with UID 1000 or above,
+  so root dotfiles at 0644 and a root minimum password age of 0 or blank passed. SCC 5.16 fails both
+  on root, and the RHEL-08-020180 check text covers each user account. Both now include UID 0. With
+  states planted in a Rocky 8 container, the old tests passed a violation on root alone and the new
+  ones fail it; compliant hosts, violations by ordinary users and nologin system accounts give the
+  same result as before
 
 ## STIG V2R8 - 2026 October - Goss documentation links
 
