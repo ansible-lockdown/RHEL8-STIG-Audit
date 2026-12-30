@@ -128,6 +128,10 @@
   states planted in a Rocky 8 container, the old tests passed a violation on root alone and the new
   ones fail it; compliant hosts, violations by ordinary users and nologin system accounts give the
   same result as before
+- **The RHEL-08-010020 `CURRENT.pol` test was looser than the check text.** It required three of
+  the seven hashes the check text lists, did not fail `SHA1` and failed a `min_rsa_size` above
+  2048. It now requires all seven, fails `SHA1` in the hash list and accepts any size of at least
+  2048. The policy name test still accepts any `FIPS` subpolicy, as the V2R8 check text allows
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 
