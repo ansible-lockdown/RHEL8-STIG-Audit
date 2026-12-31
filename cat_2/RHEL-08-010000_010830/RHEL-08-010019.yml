@@ -4,15 +4,28 @@
 command:
   gpg_crypto_keys:
     title: RHEL-08-010019 | RHEL 8 must ensure cryptographic verification of vendor software packages. | {{ .Vars.rpm_gpg_key }}
-    exit-status:
-      or:
-      - 0
-      - 1
     timeout: {{ .Vars.timeout_ms }}
-    exec: gpg -q --keyid-format short --with-fingerprint {{ .Vars.os_gpg_key_pubkey_content }}
+    exec: k=$(echo {{ .Vars.os_gpg_key_pubkey_name }} | cut -d- -f3); H=$(mktemp -d); GNUPGHOME=$H gpg -q --keyid-format short --with-fingerprint {{ .Vars.rpm_gpg_key }} > $H/out 2> /dev/null; rc=$?; cat $H/out; grep -qi "/$k " $H/out && echo "key id $k in key file"; rm -rf $H; exit $rc
+    exit-status: 0
     stdout:
-    - "{{ .Vars.os_gpg_key_pubkey_name }}"
-    - "{{ .Vars.os_gpg_key_pubkey_content }}"
+    - '/Key fingerprint = /'
+    - '/key id [0-9a-f]{8} in key file/'
+    meta:
+      Cat: 2
+      CCI:
+      - CCI-001749
+      - CCI-003992
+      NIST800-53R4: CM-5
+      Group_Title: SRG-OS-000366-GPOS-00153
+      Rule_ID: SV-256973r1017373_rule
+      STIG_ID: RHEL-08-010019
+      Vul_ID: V-256973
+package:
+  gpg-pubkey:
+    title: RHEL-08-010019 | RHEL 8 must ensure cryptographic verification of vendor software packages. | {{ .Vars.os_gpg_key_pubkey_name }} installed
+    installed: true
+    versions:
+      contain-element: '{{ .Vars.os_gpg_key_pubkey_name | trimPrefix "gpg-pubkey-" }}'
     meta:
       Cat: 2
       CCI:
