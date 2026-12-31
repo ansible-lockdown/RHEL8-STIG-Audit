@@ -7,7 +7,7 @@ file:
     path: /etc/crypto-policies/back-ends/openssh.config
     exists: true
     contents:
-    - '/^Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr.*/'
+    - '/^Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr$/'
     meta:
       Cat: 1
       CCI: CCI-001453
