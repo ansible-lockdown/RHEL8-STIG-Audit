@@ -19,12 +19,19 @@ command:
       Rule_ID: SV-230225r1184236_rule
       STIG_ID: RHEL-08-010040
       Vul_ID: V-230225
-  login_banner_text:
+file:
+  check_login_banner:
     title: RHEL-08-010040 | RHEL 8 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a ssh logon. | banner content check
-    exec: tr -s '[:space:]' ' ' < /etc/issue
-    exit-status: 0
-    stdout:
-    - '{{ .Vars.rhel8stig_logon_banner }}'
+    path: /etc/issue
+    exists: true
+    contents:
+{{- if kindIs "string" .Vars.rhel8stig_logon_banner }}
+    - {{ .Vars.rhel8stig_logon_banner | toJson }}
+{{- else }}
+{{- range .Vars.rhel8stig_logon_banner }}
+    - {{ . | toJson }}
+{{- end }}
+{{- end }}
     meta:
       Cat: 2
       CCI: CCI-000048

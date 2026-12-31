@@ -20,12 +20,12 @@ command:
       Rule_ID: SV-256973r1017373_rule
       STIG_ID: RHEL-08-010019
       Vul_ID: V-256973
-  gpg_crypto_keys_installed:
+package:
+  gpg-pubkey:
     title: RHEL-08-010019 | RHEL 8 must ensure cryptographic verification of vendor software packages. | {{ .Vars.os_gpg_key_pubkey_name }} installed
-    exec: rpm -q {{ .Vars.os_gpg_key_pubkey_name }}
-    exit-status: 0
-    stdout:
-    - '{{ .Vars.os_gpg_key_pubkey_name }}'
+    installed: true
+    versions:
+      contain-element: '{{ .Vars.os_gpg_key_pubkey_name | trimPrefix "gpg-pubkey-" }}'
     meta:
       Cat: 2
       CCI:
