@@ -132,6 +132,21 @@
   the seven hashes the check text lists, did not fail `SHA1` and failed a `min_rsa_size` above
   2048. It now requires all seven, fails `SHA1` in the hash list and accepts any size of at least
   2048. The policy name test still accepts any `FIPS` subpolicy, as the V2R8 check text allows
+- **Four tests failed a compliant host.** RHEL-08-010040 and RHEL-08-010060 split the banner at
+  its commas and looked for each piece in `/etc/issue`, so a piece that spans a line break never
+  matched. RHEL-08-010050 looked for the banner list printed as one bracketed string, which the
+  graphical banner file never contains. All three now collapse the file's
+  whitespace and look for the whole banner, which `rhel8stig_logon_banner` now holds as one line
+  of the DISA text. RHEL-08-010297 expected the SSH client ciphers in an order the check text does
+  not use, and its trailing `.*` let extra ciphers pass; it now requires exactly
+  `aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr`. RHEL-08-010019 passed the
+  key's description to `gpg` as arguments, so the shell read its angle brackets as redirections and
+  `gpg` never ran; it now reads the fingerprint of the key file `rpm_gpg_key` with a temporary
+  keyring and checks that `os_gpg_key_pubkey_name` is installed. That variable has a Red Hat default
+  in `vars/STIG.yml`, so a standalone run no longer stops on an undefined variable. On a hardened
+  Rocky 8.10 VM the old RHEL-08-010019, 010040, 010060 and 010297 tests failed and the new ones
+  pass; in a Rocky 8 container, planted bad banners (including the graphical one), cipher lists and
+  keys fail
 
 ## STIG V2R8 - 2026 October - Benchmark version string moved to the dotted form
 

@@ -1,11 +1,13 @@
 ---
 
 {{ if .Vars.RHEL_08_010060 }}
-file:
-  /etc/issue:
+command:
+  issue_banner_text:
     title: RHEL-08-010060 | RHEL 8 must display the Standard Mandatory DoD Notice and Consent Banner before granting local or remote access to the system via a command line user logon.
-    exists: true
-    contents: [ {{ .Vars.rhel8stig_logon_banner }} ]
+    exec: tr -s '[:space:]' ' ' < /etc/issue
+    exit-status: 0
+    stdout:
+    - '{{ .Vars.rhel8stig_logon_banner }}'
     meta:
       Cat: 2
       CCI: CCI-000048
