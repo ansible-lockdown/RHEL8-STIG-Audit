@@ -21,8 +21,15 @@ command:
     exec: grep -E 'rsa_size|hash' /etc/crypto-policies/state/CURRENT.pol
     exit-status: 0
     stdout:
-    - '/hash.*SHA2-256.*SHA2-384.*SHA2-512/'
-    - '/min_rsa_size\s*=\s*2048/'
+    - '/^hash\s*=.*SHA2-256/'
+    - '/^hash\s*=.*SHA2-384/'
+    - '/^hash\s*=.*SHA2-512/'
+    - '/^hash\s*=.*SHA2-224/'
+    - '/^hash\s*=.*SHA3-256/'
+    - '/^hash\s*=.*SHA3-384/'
+    - '/^hash\s*=.*SHA3-512/'
+    - '!/^hash\s*=.*SHA1/'
+    - '/^min_rsa_size\s*=\s*(204[89]|20[5-9][0-9]|2[1-9][0-9]{2}|[3-9][0-9]{3}|[1-9][0-9]{4,})\s*$/'
     meta:
       Cat: 1
       CCI: CCI-000068
