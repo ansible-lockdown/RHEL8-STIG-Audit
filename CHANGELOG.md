@@ -154,6 +154,14 @@ directories.
   states planted in a Rocky 8 container, the old tests passed a violation on root alone and the new
   ones fail it; compliant hosts, violations by ordinary users and nologin system accounts give the
   same result as before
+- **RHEL-08-010020 failed the policy the role now sets, and was looser than the check text on the
+  policy contents.** The role applies `FIPS:STIG`, because under plain `FIPS` the RHEL 8 back end
+  still offers CBC ciphers and `hmac-sha1` to SSH, which fails the CAT I controls RHEL-08-010290 and
+  RHEL-08-010291. The policy name test now accepts `FIPS` or `FIPS:STIG` and no other subpolicy;
+  the V2R9 check text names `FIPS` only, so `FIPS:STIG` is a documented deviation. SCC 5.16 with
+  the V2R9 content passes RHEL-08-010020 under both. The `CURRENT.pol` test required only three of
+  the seven hashes the check text lists, did not fail `SHA1` and failed a `min_rsa_size` above
+  2048. It now requires all seven, fails `SHA1` and accepts any size of at least 2048
 
 ## STIG V2R8 - 2026 October - Goss documentation links
 
